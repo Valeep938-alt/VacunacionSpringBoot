@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingresar al Sistema - VacunaSys</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary-dark: #104068;
+            --color-primary: #1565a0;
+            --color-primary-light: #1a7ab8;
+            --color-accent: #ef8b8d;
+            --color-accent-hover: #e07072;
+            --color-accent-light: #f5a5a7;
+            --color-bg-light: #b9e1ed;
+            --color-bg-hero: #d4edf3;
+            --color-white: #ffffff;
+            --color-text-dark: #2c3e50;
+            --color-text-muted: #6c757d;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #104068 0%, #1565a0 25%, #1a7ab8 50%, #b9e1ed 75%, #d4edf3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Círculos decorativos de fondo */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+        }
+        .bg-circle-1 {
+            width: 500px; height: 500px;
+            background: linear-gradient(135deg, #ef8b8d 0%, #f5a5a7 100%);
+            top: -150px; right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+        .bg-circle-2 {
+            width: 400px; height: 400px;
+            background: linear-gradient(135deg, #b9e1ed 0%, #ffffff 100%);
+            bottom: -100px; left: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        .bg-circle-3 {
+            width: 300px; height: 300px;
+            background: linear-gradient(135deg, #ef8b8d 0%, #f5a5a7 100%);
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.1; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.2; }
+        }
+        .login-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            padding: 0 1rem;
+        }
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 25px 50px -12px rgba(16, 64, 104, 0.25), 0 0 0 1px rgba(255,255,255,0.5) inset;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .login-header {
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-header::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .login-header-content { position: relative; z-index: 2; }
+        .login-brand-icon {
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2.2rem;
+            color: var(--color-white);
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .login-header h3 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .login-header p {
+            margin: 0.4rem 0 0;
+            opacity: 0.85;
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+        .login-body {
+            padding: 2rem 2rem 2.5rem;
+        }
+        .login-title {
+            text-align: center;
+            color: var(--color-primary-dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group-custom {
+            margin-bottom: 1.25rem;
+        }
+        .form-label-custom {
+            display: block;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-primary);
+            font-size: 1rem;
+            z-index: 2;
+        }
+        .input-wrapper input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 2.8rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+            font-family: 'Poppins', sans-serif;
+        }
+        .input-wrapper input:focus {
+            border-color: var(--color-primary);
+            background: var(--color-white);
+            box-shadow: 0 0 0 4px rgba(21, 101, 160, 0.12);
+            outline: none;
+        }
+        .input-wrapper input::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+        }
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .remember-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            cursor: pointer;
+        }
+        .remember-check input[type="checkbox"] {
+            width: 18px; height: 18px;
+            accent-color: var(--color-primary);
+            cursor: pointer;
+        }
+        .forgot-link {
+            font-size: 0.85rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .forgot-link:hover { color: var(--color-accent); }
+        .btn-login {
+            width: 100%;
+            padding: 0.95rem;
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hover) 100%);
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(239, 139, 141, 0.35);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 139, 141, 0.45);
+            background: linear-gradient(135deg, var(--color-accent-hover) 0%, var(--color-accent) 100%);
+        }
+        .btn-login:active { transform: translateY(0); }
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .login-footer p {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        .login-footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .login-footer a:hover { color: var(--color-accent); }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+        }
+        .alert-custom {
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 0.875rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .alert-error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+        }
+        .alert-success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #065f46;
+        }
+        /* Decoración lateral */
+        .side-decoration {
+            position: fixed;
+            z-index: 5;
+        }
+        .side-decoration.left {
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .side-decoration.right {
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .deco-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: var(--color-white);
+            width: 180px;
+            transition: all 0.3s ease;
+        }
+        .deco-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateX(5px);
+        }
+        .deco-card i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--color-accent-light);
+        }
+        .deco-card h6 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        .deco-card p {
+            font-size: 0.75rem;
+            margin: 0.2rem 0 0;
+            opacity: 0.8;
+        }
+        @media (max-width: 1200px) {
+            .side-decoration { display: none; }
+        }
+        @media (max-width: 576px) {
+            .login-body { padding: 1.5rem 1.25rem 2rem; }
+            .login-header { padding: 2rem 1.5rem 1.5rem; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- Círculos decorativos de fondo -->
+<div class="bg-circle bg-circle-1"></div>
+<div class="bg-circle bg-circle-2"></div>
+<div class="bg-circle bg-circle-3"></div>
+
+<!-- Decoración lateral izquierda -->
+<div class="side-decoration left">
+    <div class="deco-card">
+        <i class="fas fa-shield-virus"></i>
+        <h6>Seguro</h6>
+        <p>Datos protegidos</p>
+    </div>
+    <div class="deco-card">
+        <i class="fas fa-bolt"></i>
+        <h6>Rápido</h6>
+        <p>Acceso inmediato</p>
+    </div>
+    <div class="deco-card">
+        <i class="fas fa-chart-line"></i>
+        <h6>Estadísticas</h6>
+        <p>Reportes en tiempo real</p>
+    </div>
+</div>
+
+<!-- Decoración lateral derecha -->
+<div class="side-decoration right">
+    <div class="deco-card" style="text-align: right;">
+        <i class="fas fa-users" style="margin-left: auto;"></i>
+        <h6>Pacientes</h6>
+        <p>Gestión integral</p>
+    </div>
+    <div class="deco-card" style="text-align: right;">
+        <i class="fas fa-syringe" style="margin-left: auto;"></i>
+        <h6>Vacunas</h6>
+        <p>Control de lotes</p>
+    </div>
+    <div class="deco-card" style="text-align: right;">
+        <i class="fas fa-calendar-check" style="margin-left: auto;"></i>
+        <h6>Citas</h6>
+        <p>Agendamiento fácil</p>
+    </div>
+</div>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <!-- Header -->
+        <div class="login-header">
+            <div class="login-header-content">
+                <div class="login-brand-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <h3>VacunaSys</h3>
+                <p>Sistema Integral de Vacunación</p>
+            </div>
+        </div>
+
+        <!-- Body -->
+        <div class="login-body">
+            <h5 class="login-title">
+                <i class="fas fa-hand-sparkles" style="color: var(--color-accent); margin-right: 0.5rem;"></i>
+                Bienvenido de Nuevo
+            </h5>
+
+            <!-- Alerta de error -->
+            <div th:if="${param.error}" class="alert-custom alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>Usuario o contraseña incorrectos</span>
+            </div>
+
+            <!-- Alerta de logout -->
+            <div th:if="${param.logout}" class="alert-custom alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span>Sesión cerrada correctamente</span>
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-user" style="color: var(--color-primary); margin-right: 0.3rem;"></i>
+                        Usuario
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-user"></i></span>
+                        <input type="text" name="username" placeholder="Ingresa tu usuario" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group-custom">
+                    <label class="form-label-custom">
+                        <i class="fas fa-lock" style="color: var(--color-primary); margin-right: 0.3rem;"></i>
+                        Contraseña
+                    </label>
+                    <div class="input-wrapper">
+                        <span class="input-icon"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="remember-check">
+                        <input type="checkbox" name="remember-me" id="remember">
+                        <span>Recordarme</span>
+                    </label>
+                    <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Ingresar al Sistema
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="#">Contacta al administrador</a></p>
+                <a th:href="@{/}" class="back-link">
+                    <i class="fas fa-arrow-left"></i>Volver al inicio
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
