@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"></head>
+<body>
+
+<<aside th:fragment="sidebar" class="sidebar">
+    <div class="sidebar-brand">
+        <i class="fas fa-shield-virus"></i>
+        <span>VacunaSys</span>
+    </div>
+    <div class="sidebar-menu">
+        <div class="sidebar-section">Principal</div>
+        <a th:href="@{/}" class="sidebar-item" th:classappend="${activePage == 'inicio'} ? 'active' : ''">
+            <i class="fas fa-home"></i>
+            <span>Inicio</span>
+        </a>
+        <a th:href="@{/pacientes}" class="sidebar-item" th:classappend="${activePage == 'pacientes'} ? 'active' : ''">
+            <i class="fas fa-user-injured"></i>
+            <span>Pacientes</span>
+        </a>
+        <a th:href="@{/vacunas}" class="sidebar-item" th:classappend="${activePage == 'vacunas'} ? 'active' : ''">
+            <i class="fas fa-syringe"></i>
+            <span>Vacunas</span>
+        </a>
+        <div class="sidebar-section">Sistema</div>
+        <div class="sidebar-lang-switcher">
+            <a th:href="@{/cambiar-idioma(lang='es')}" class="lang-btn-sidebar" th:classappend="${#locale != null and #locale.language == 'es'} ? 'active' : ''">🇨🇴 ES</a>
+            <a th:href="@{/cambiar-idioma(lang='en')}" class="lang-btn-sidebar" th:classappend="${#locale != null and #locale.language == 'en'} ? 'active' : ''">🇺🇸 EN</a>
+        </div>
+        <form th:action="@{/logout}" method="post" class="sidebar-logout-form">
+            <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button type="submit" class="sidebar-item sidebar-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </button>
+        </form>
+    </div>
+    <div class="sidebar-footer">
+        <i class="fas fa-heart" style="color: var(--accent-coral);"></i>
+        <span>2026 VacunaSys</span><br>
+        <small>ADSO - SENA CIMM</small>
+    </div>
+</aside>
+
+</body>
+</html>

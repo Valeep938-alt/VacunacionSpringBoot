@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head></head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     FRAGMENTO: navbar del index (público)
+     Uso: <nav th:replace="~{fragments/navbar :: navbar}"></nav>
+     ═══════════════════════════════════════════════════════ -->
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-index">
+    <div class="container">
+
+        <!-- Brand -->
+        <a class="navbar-brand" th:href="@{/}"
+           style="color:white; font-weight:700; font-size:1.4rem;">
+            <i class="fas fa-shield-virus me-2"></i>
+            <span th:text="#{app.name}">VacunaSys</span>
+        </a>
+
+        <!-- Toggler móvil -->
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon" style="filter:invert(1);"></span>
+        </button>
+
+        <!-- Links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/}"
+                       style="color:rgba(255,255,255,0.85) !important;"
+                       th:text="#{nav.inicio}">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#servicios"
+                       style="color:rgba(255,255,255,0.85) !important;"
+                       th:text="#{nav.servicios}">Servicios</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#estadisticas"
+                       style="color:rgba(255,255,255,0.85) !important;"
+                       th:text="#{nav.estadisticas}">Estadísticas</a>
+                </li>
+
+                <!-- Selector de idioma -->
+                <li class="nav-item ms-lg-2">
+                    <div class="lang-switcher">
+                        <a th:href="@{/cambiar-idioma(lang='es')}"
+                           th:classappend="${#locale.language == 'es'} ? ' lang-active'"
+                           class="lang-btn">🇨🇴 ES</a>
+                        <span class="lang-divider">|</span>
+                        <a th:href="@{/cambiar-idioma(lang='en')}"
+                           th:classappend="${#locale.language == 'en'} ? ' lang-active'"
+                           class="lang-btn">🇺🇸 EN</a>
+                    </div>
+                </li>
+
+                <!-- Botón ingresar -->
+                <li class="nav-item ms-lg-2">
+                    <a th:href="@{/login}" class="btn btn-coral">
+                        <i class="fas fa-sign-in-alt me-2"></i>
+                        <span th:text="#{nav.ingresar}">Ingresar</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+</body>
+</html>

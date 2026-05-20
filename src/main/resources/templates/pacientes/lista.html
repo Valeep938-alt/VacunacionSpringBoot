@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listado de Pacientes - VacunaSys</title>
+    <title th:text="#{lista.pacientes.titulo}">Listado de Pacientes - VacunaSys</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" th:href="@{/css/vacunacion.css}">
     <style>
         :root {
             --sidebar-bg: linear-gradient(180deg, #104068 0%, #1565a0 50%, #1a7ab8 100%);
@@ -16,7 +15,6 @@
             --accent-coral: #ef8b8d;
             --accent-coral-light: #f5a5a7;
             --bg-page: #f0f7f9;
-            --card-bg: #ffffff;
             --text-dark: #2c3e50;
             --text-muted: #6c757d;
             --border-color: #d0e8ee;
@@ -24,7 +22,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Poppins', sans-serif; background: var(--bg-page); color: var(--text-dark); }
 
-        /* ===== SIDEBAR ===== */
         .dashboard-layout { display: flex; min-height: 100vh; }
         .sidebar {
             width: 280px;
@@ -48,10 +45,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.15);
             background: rgba(0,0,0,0.1);
         }
-        .sidebar-brand i {
-            font-size: 1.8rem;
-            color: var(--accent-coral-light);
-        }
+        .sidebar-brand i { font-size: 1.8rem; color: var(--accent-coral-light); }
         .sidebar-menu { padding: 1rem 0; flex: 1; }
         .sidebar-section {
             padding: 0.6rem 1.5rem;
@@ -76,26 +70,12 @@
             font-weight: 500;
             position: relative;
         }
-        .sidebar-item:hover {
-            color: white;
-            background: var(--sidebar-hover);
-            transform: translateX(4px);
-        }
+        .sidebar-item:hover { color: white; background: var(--sidebar-hover); transform: translateX(4px); }
         .sidebar-item.active {
             color: white;
             background: var(--sidebar-active);
             border-left: 3px solid var(--accent-coral);
             font-weight: 600;
-        }
-        .sidebar-item.active::before {
-            content: '';
-            position: absolute;
-            left: -3px;
-            top: 0;
-            bottom: 0;
-            width: 3px;
-            background: var(--accent-coral);
-            border-radius: 0 3px 3px 0;
         }
         .sidebar-item i { font-size: 1.15rem; width: 24px; text-align: center; }
         .sidebar-item.active i { color: var(--accent-coral-light); }
@@ -107,8 +87,41 @@
             text-align: center;
             background: rgba(0,0,0,0.08);
         }
+        .sidebar-lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            margin: 0.5rem 0;
+        }
+        .lang-btn-sidebar {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.3rem;
+            padding: 0.5rem;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .lang-btn-sidebar:hover { background: rgba(255,255,255,0.15); color: white; }
+        .lang-btn-sidebar.active { background: rgba(239, 139, 141, 0.3); color: white; border-color: var(--accent-coral); }
+        .sidebar-logout-form { margin: 0; }
+        .sidebar-logout-btn {
+            width: calc(100% - 1.6rem);
+            border: none;
+            background: none;
+            cursor: pointer;
+            text-align: left;
+            color: rgba(255,255,255,0.75);
+        }
+        .sidebar-logout-btn:hover { color: white; }
 
-        /* ===== MAIN CONTENT ===== */
         .main-content {
             margin-left: 280px;
             flex: 1;
@@ -185,11 +198,8 @@
         }
         .user-name { font-size: 0.85rem; font-weight: 500; color: var(--text-dark); }
         .user-role { font-size: 0.7rem; color: var(--text-muted); }
-
-        /* ===== PAGE CONTENT ===== */
         .page-content { padding: 1.5rem 2rem 2rem; }
 
-        /* ===== STATS CARDS ===== */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -228,7 +238,6 @@
         .stat-info h3 { font-size: 1.8rem; font-weight: 700; color: var(--text-dark); margin: 0; line-height: 1; }
         .stat-info p { font-size: 0.85rem; color: var(--text-muted); margin: 0.3rem 0 0; }
 
-        /* ===== TABLE CARD ===== */
         .table-card {
             background: white;
             border-radius: 16px;
@@ -267,7 +276,6 @@
             color: white;
         }
 
-        /* ===== TABLE ===== */
         .custom-table { width: 100%; margin: 0; }
         .custom-table thead {
             background: linear-gradient(135deg, #f0f7f9 0%, #e0f2fe 100%);
@@ -365,6 +373,32 @@
             font-weight: 500;
             box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
         }
+        .alert-flash.error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #991b1b;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+        }
+
+        .pagination-custom {
+            display: flex;
+            justify-content: center;
+            gap: 0.3rem;
+            margin-top: 1.5rem;
+        }
+        .pagination-custom a {
+            padding: 0.4rem 0.9rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            background: white;
+        }
+        .pagination-custom a:hover { background: var(--bg-page); border-color: var(--accent-coral); color: var(--accent-coral); }
+        .pagination-custom a.active { background: var(--accent-coral); color: white; border-color: var(--accent-coral); }
+        .pagination-custom a.disabled { opacity: 0.5; pointer-events: none; }
 
         @media (max-width: 991px) {
             .sidebar { transform: translateX(-100%); }
@@ -372,39 +406,12 @@
             .main-content { margin-left: 0; }
         }
     </style>
-<base target="_blank">
 </head>
 <body>
 
 <div class="dashboard-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <i class="fas fa-shield-virus"></i>
-            <span>VacunaSys</span>
-        </div>
-        <div class="sidebar-menu">
-            <div class="sidebar-section">Principal</div>
-            <a th:href="@{/}" class="sidebar-item">
-                <i class="fas fa-home"></i><span>Inicio</span>
-            </a>
-            <a th:href="@{/pacientes}" class="sidebar-item active">
-                <i class="fas fa-user-injured"></i><span>Pacientes</span>
-            </a>
-            <a th:href="@{/vacunas}" class="sidebar-item">
-                <i class="fas fa-syringe"></i><span>Vacunas</span>
-            </a>            
-            <div class="sidebar-section">Sistema</div>
-            
-            <a th:href="@{/logout}" class="sidebar-item">
-                <i class="fas fa-sign-out-alt"></i><span>Cerrar Sesión</span>
-            </a>
-        </div>
-        <div class="sidebar-footer">
-            <i class="fas fa-heart" style="color: var(--accent-coral);"></i> 2026 VacunaSys<br>
-            <small>ADSO - SENA CIMM</small>
-        </div>
-    </aside>
+    <!-- Sidebar con activePage -->
+    <aside th:replace="~{fragments/sidebar :: sidebar}"></aside>
 
     <!-- Main Content -->
     <main class="main-content">
@@ -412,18 +419,18 @@
         <div class="topbar">
             <div class="topbar-title">
                 <i class="fas fa-user-injured"></i>
-                Gestión de Pacientes
+                <span th:text="#{lista.pacientes.gestion}">Gestión de Pacientes</span>
             </div>
             <div class="topbar-actions">
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Buscar paciente..." id="searchInput">
+                    <input type="text" th:placeholder="#{lista.buscar.placeholder}" id="searchInput">
                 </div>
                 <div class="user-badge">
-                    <div class="user-avatar">DR</div>
+                    <div class="user-avatar" th:text="${usuario != null and usuario.nombres != null and usuario.apellidos != null} ? ${#strings.substring(usuario.nombres,0,1)} + ${#strings.substring(usuario.apellidos,0,1)} : 'DR'">DR</div>
                     <div>
-                        <div class="user-name">Dr. Usuario</div>
-                        <div class="user-role">Médico</div>
+                        <div class="user-name" th:text="${usuario != null and usuario.nombreCompleto != null} ? ${usuario.nombreCompleto} : 'Dr. Usuario'">Dr. Usuario</div>
+                        <div class="user-role" th:text="#{lista.medico}">Médico</div>
                     </div>
                 </div>
             </div>
@@ -431,10 +438,14 @@
 
         <!-- Page Content -->
         <div class="page-content">
-            <!-- Flash Message -->
-            <div th:if="${mensaje}" class="alert-flash">
+            <!-- Flash Messages -->
+            <div th:if="${mensajeExito != null}" class="alert-flash">
                 <i class="fas fa-check-circle"></i>
-                <span th:text="${mensaje}">Operación exitosa</span>
+                <span th:text="${mensajeExito}">Operación exitosa</span>
+            </div>
+            <div th:if="${mensajeError != null}" class="alert-flash error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${mensajeError}">Error en la operación</span>
             </div>
 
             <!-- Stats -->
@@ -442,29 +453,29 @@
                 <div class="stat-card">
                     <div class="stat-icon blue"><i class="fas fa-users"></i></div>
                     <div class="stat-info">
-                        <h3 th:text="${#lists.size(pacientes)}">0</h3>
-                        <p>Total Pacientes</p>
+                        <h3 th:text="${totalPacientes != null ? totalPacientes : 0}">0</h3>
+                        <p th:text="#{stats.total.pacientes}">Total Pacientes</p>
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon green"><i class="fas fa-user-plus"></i></div>
                     <div class="stat-info">
-                        <h3 th:text="${pacientesNuevos != null ? pacientesNuevos : '0'}">0</h3>
-                        <p>Nuevos este mes</p>
+                        <h3 th:text="${pacientesNuevos != null ? pacientesNuevos : 0}"></h3>
+                        <p th:text="#{stats.nuevos.mes}">Nuevos este mes</p>
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon coral"><i class="fas fa-clipboard-check"></i></div>
                     <div class="stat-info">
-                        <h3 th:text="${vacunados != null ? vacunados : '0'}">0</h3>
-                        <p>Vacunados</p>
+                        <h3 th:text="${vacunados != null ? vacunados : 0}"></h3>
+                        <p th:text="#{stats.vacunados}">Vacunados</p>
                     </div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon purple"><i class="fas fa-calendar-day"></i></div>
                     <div class="stat-info">
-                        <h3 th:text="${citasHoy != null ? citasHoy : '0'}">0</h3>
-                        <p>Citas hoy</p>
+                        <h3 th:text="${citasHoy != null ? citasHoy : 0}"></h3>
+                        <p th:text="#{stats.citas.hoy}">Citas hoy</p>
                     </div>
                 </div>
             </div>
@@ -472,22 +483,22 @@
             <!-- Table -->
             <div class="table-card">
                 <div class="table-header">
-                    <h5><i class="fas fa-list"></i>Listado de Pacientes</h5>
+                    <h5><i class="fas fa-list"></i><span th:text="#{lista.pacientes.titulo}">Listado de Pacientes</span></h5>
                     <a th:href="@{/pacientes/nuevo}" class="btn-coral">
-                        <i class="fas fa-plus"></i>Nuevo Paciente
+                        <i class="fas fa-plus"></i><span th:text="#{btn.nuevo.paciente}">Nuevo Paciente</span>
                     </a>
                 </div>
                 <div class="table-responsive">
                     <table class="table custom-table" id="pacientesTable">
                         <thead>
                             <tr>
-                                <th>ID</th>
-                                <th>Documento</th>
-                                <th>Nombre Completo</th>
-                                <th>Fecha Nac.</th>
-                                <th>Edad</th>
-                                <th>Registro</th>
-                                <th class="text-center">Acciones</th>
+                                <th th:text="#{tabla.id}">ID</th>
+                                <th th:text="#{tabla.documento}">Documento</th>
+                                <th th:text="#{tabla.nombre}">Nombre Completo</th>
+                                <th th:text="#{tabla.fechaNac}">Fecha Nac.</th>
+                                <th th:text="#{tabla.edad}">Edad</th>
+                                <th th:text="#{tabla.registro}">Registro</th>
+                                <th class="text-center" th:text="#{tabla.acciones}">Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -497,25 +508,25 @@
                                 <td>
                                     <div class="d-flex align-items-center gap-2">
                                         <div class="patient-avatar"
-                                             th:text="${#strings.substring(p.nombres,0,1)} + ${#strings.substring(p.apellidos,0,1)}">AB</div>
+                                             th:text="${p.nombres != null and p.apellidos != null} ? ${#strings.substring(p.nombres,0,1)} + ${#strings.substring(p.apellidos,0,1)} : '?'">AB</div>
                                         <span class="patient-name" th:text="${p.nombreCompleto}">Juan Pérez</span>
                                     </div>
                                 </td>
-                                <td th:text="${#temporals.format(p.fechaNacimiento, 'dd/MM/yyyy')}">01/01/1990</td>
+                                <td th:text="${p.fechaNacimiento != null} ? ${#temporals.format(p.fechaNacimiento, 'dd/MM/yyyy')} : '-'">01/01/1990</td>
                                 <td>
                                     <span class="badge-age"
-                                          th:text="${T(java.time.Period).between(p.fechaNacimiento, T(java.time.LocalDate).now()).getYears()} + ' años'">34 años</span>
+                                          th:text="${p.fechaNacimiento != null} ? ${T(java.time.Period).between(p.fechaNacimiento, T(java.time.LocalDate).now()).getYears()} + ' ' + #{tabla.edad.anos} : '-'">34 años</span>
                                 </td>
                                 <td style="color: var(--text-muted); font-size: 0.85rem;"
-                                    th:text="${p.createdAt != null ? #temporals.format(p.createdAt, 'dd/MM/yyyy') : 'N/A'}">15/05/2026</td>
+                                    th:text="${p.createdAt != null} ? ${#temporals.format(p.createdAt, 'dd/MM/yyyy')} : 'N/A'">15/05/2026</td>
                                 <td>
                                     <div class="action-btns">
-                                        <a th:href="@{/pacientes/{id}/editar(id=${p.id})}" class="btn btn-edit" title="Editar">
+                                        <a th:href="@{/pacientes/{id}/editar(id=${p.id})}" class="btn btn-edit" th:title="#{btn.editar}">
                                             <i class="fas fa-edit"></i>
                                         </a>
                                         <a th:href="@{/pacientes/{id}/eliminar(id=${p.id})}" 
-                                           class="btn btn-delete" title="Eliminar"
-                                           onclick="return confirm('¿Eliminar este paciente?')">
+                                           class="btn btn-delete" th:title="#{btn.eliminar}"
+                                           th:onclick="return confirm([[#{confirm.eliminar.paciente}]])">
                                             <i class="fas fa-trash-alt"></i>
                                         </a>
                                     </div>
@@ -525,10 +536,10 @@
                                 <td colspan="7">
                                     <div class="empty-state">
                                         <i class="fas fa-inbox"></i>
-                                        <h5>No hay pacientes registrados</h5>
-                                        <p>Comienza registrando tu primer paciente</p>
+                                        <h5 th:text="#{empty.titulo}">No hay pacientes registrados</h5>
+                                        <p th:text="#{empty.subtitulo}">Comienza registrando tu primer paciente</p>
                                         <a th:href="@{/pacientes/nuevo}" class="btn-coral mt-2">
-                                            <i class="fas fa-plus"></i>Registrar Paciente
+                                            <i class="fas fa-plus"></i><span th:text="#{btn.nuevo.paciente}">Registrar Paciente</span>
                                         </a>
                                     </div>
                                 </td>
@@ -536,13 +547,27 @@
                         </tbody>
                     </table>
                 </div>
+
+                <!-- Pagination -->
+                <div th:if="${totalPages != null and totalPages > 1}" class="pagination-custom">
+                    <a th:href="@{/pacientes(page=${currentPage - 1})}" 
+                       th:classappend="${currentPage == 0} ? 'disabled' : ''"
+                       th:text="#{pag.anterior}">&laquo;</a>
+                    <a th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                       th:href="@{/pacientes(page=${i})}"
+                       th:text="${i + 1}"
+                       th:classappend="${i == currentPage} ? 'active' : ''">1</a>
+                    <a th:href="@{/pacientes(page=${currentPage + 1})}" 
+                       th:classappend="${currentPage + 1 == totalPages} ? 'disabled' : ''"
+                       th:text="#{pag.siguiente}">&raquo;</a>
+                </div>
             </div>
         </div>
     </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<script>
+<script th:inline="javascript">
     document.getElementById('searchInput').addEventListener('keyup', function() {
         const filter = this.value.toLowerCase();
         const rows = document.querySelectorAll('#pacientesTable tbody tr');
